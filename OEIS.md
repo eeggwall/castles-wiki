@@ -40,16 +40,17 @@ Convention: `[ ]` open · `[~]` in progress · `[x]` done. Link wiki pages as
   is kept in *Search record* at the end of this file; the wiki's `castle-sequence-catalog`
   lists the sequences and the entries they equal, with no status.
 
-**Next step (2026-11-19).** All 3 slots are in use: A094706 (#62–#69), A271942 (#36–#37) and
-A005408 (#520–#526) are in review. The next free slot takes the top of stage 2, the A001523
-comment. Checked 2026-11-18: every stage-2 target is at the revision its draft was checked
-against.
+**Next step (2026-11-25).** All 3 slots are in use: A094706 (#62–#72), A271942 (#36–#37) and
+A005408 (#520–#526) are in review, each still proposed when checked 2026-11-25. The next free
+slot takes the top of stage 2, the A001523 comment. Checked 2026-11-25: every stage-2 target is
+at the revision its draft was checked against.
 
 ### 1. In review (max 3)
 
 - [~] **A094706 → A283595, with two formula corrections and a Python program** (submitted
-  2026-11-18, #62–#69). Paul Barry's convolution sum had `(1+sqrt(2))^n - (1-sqrt(2))^n` where
-  `^k` belongs (as written it is `Pell(n)*(2^(n+1)-1)`, so a(1) = 3), and Reinhard Zumkeller's
+  2026-11-18, #62–#69). Castle-related: `A094706(w − 2)` counts the Pell castles of width `w`,
+  column 2 of A283595, and the stage-3 A094706 castle comment waits for this edit. Paul
+  Barry's convolution sum had `(1+sqrt(2))^n - (1-sqrt(2))^n` where `^k` belongs (as written it is `Pell(n)*(2^(n+1)-1)`, so a(1) = 3), and Reinhard Zumkeller's
   line read `sum of n-th row in A101164 = A000129(n) - A000079(n)` (row `n` of A101164 sums to
   `a(n-1)`, and the right side gives a(0) = -1); both now read as corrected, each marked
   "[Corrected by _Chaz Reid_, Nov 18 2026]", and match the 1001 b-file terms. The formula
@@ -57,9 +58,12 @@ against.
   `A000129(n+2) - 2^(n+1)` (checked to `n = 1000`), and A283595 appended to the Cf. line,
   `Cf. A000079, A000129 (Pell numbers), A101164, A255494, A283595.`:
   `raw/oeis-pe502/xrefs/A094706-A283595.md` (A283595's `Column k=2 gives A094706(n-1).`;
-  checked by `bin/python/a283595_column_gf.py`).
+  checked by `bin/python/a283595_column_gf.py`). Michel Marcus (#70–#72, Nov 19) edited the
+  Sergio Falcon link and reverted it, so the entry stands as submitted.
 - [~] **A271942 → A001263, with the A145904 and A273350 connections** (submitted 2026-11-19,
-  #36–#37), the reverse link for the approved A001263 edit (#792). One comment, signed Nov 19
+  #36–#37), the reverse link for the approved A001263 edit (#792). Castle-related: `T(s,w)`
+  counts the castles of width `w` with semi-perimeter `s` (width plus blocks), and the columns
+  line names the castles of widths 2 to 5 by blocks. One comment, signed Nov 19
   2026, after "Connection with A145904 should be explored.": column `k` is row `k-1` of
   A145904, the Hilbert transform of A001263, by A001263's formula
   `T(m+k,k) = Sum_{j=1..k} A001263(k,j)*binomial(m+k-j-1,k-1)`, so the rows read backwards are
@@ -70,7 +74,10 @@ against.
   `Cf. A001263, A082582, A145904, A271943, A273350.`:
   `raw/oeis-pe502/xrefs/A271942-A001263.md` (checked against the A271942 b-file by
   `bin/python/tower_t_cores.py` and the draft's script).
-- [~] **A005408 3-cores by corners** (submitted 2026-11-19, #520–#526). One comment, signed
+- [~] **A005408 3-cores by corners** (submitted 2026-11-19, #520–#526). Castle-related:
+  `a(b)` counts the castles of width 2 with `b + 1` blocks (column 2 of A271942); the edit
+  gives the 3-core reading, and the castle reading at width 2 is the `w = 2` row of A047969,
+  which already has it (*Skipped*). One comment, signed
   Nov 19 2026, `a(n)` = 3-core partitions with `n` corners (Cho et al., Proposition 3.4, p. 14
   "cc(3, m) = 2m + 1"); the Cho et al. link, after Hongwei Chen; and the t-core family Cf.
   line, which A005891, A063490 and A160747 already carry with A005408 as `t = 3`. Michel
