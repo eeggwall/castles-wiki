@@ -40,10 +40,10 @@ Convention: `[ ]` open · `[~]` in progress · `[x]` done. Link wiki pages as
   is kept in *Search record* at the end of this file; the wiki's `castle-sequence-catalog`
   lists the sequences and the entries they equal, with no status.
 
-**Next step (2026-11-26).** Nothing is in review: Sean A. Irvine approved the A094706 (#73),
-A271942 (#38) and A005408 (#527) edits on Nov 25, and all 3 slots are free. They take stage 2
-in order: the A001523 comment, the A115981 comment (which refers to it, so it goes with or
-after it), and the new sequence `F(w,3)`. Checked 2026-11-26: every stage-2 target is at the
+**Next step (2026-11-26).** Sean A. Irvine approved the A094706 (#73), A271942 (#38) and
+A005408 (#527) edits on Nov 25. A006967 (#118–#121, Nov 26), a submission outside this queue,
+holds one slot, so 2 slots are free for stage 2: the A001523 comment, the A115981 comment
+(which refers to it, so it goes with or after it), and the new sequence `F(w,3)`. Checked 2026-11-26: every stage-2 target is at the
 revision its draft was checked against (A001523 #135, A115981 #23, A283595 #45, A283667 #13);
 the blocks-against-height count matches the A001523 and A115981 b-files for `n <= 20`; the
 `F(w,3)` terms, g.f., recurrence and closed form agree with the live A146559 and A107920
@@ -51,7 +51,7 @@ b-files, and the terms, the odd-block companion and the signed difference have n
 
 ### 1. In review (max 3)
 
-Nothing in review.
+Nothing from this queue is in review.
 
 ### 2. Ready to submit (drafted and checked, in order)
 
