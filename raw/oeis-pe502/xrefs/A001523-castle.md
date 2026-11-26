@@ -2,7 +2,7 @@
 
 Status: DRAFT for Chaz to submit.
 Execution notes (field map, signature format, scope): see ../SUBMISSION-NOTES.md.
-Checked against the live entry 2026-11-26 (A001523 revision #135, May 30 2026).
+Checked against the live OEIS entry A001523 on 2026-11-26 (revision #135, May 30 2026).
 
 ## Edits (lines to add)
 
@@ -27,8 +27,8 @@ Project Euler, <a href="https://projecteuler.net/problem=502">Problem 502: Count
 Conjecture: a(n) - a(n-1) = A342528(n-1) for n >= 2. - _Chaz Reid_, Mon DD YYYY
 ```
 
-**CROSSREFS** (A342528 joins the last Cf. line in numeric order, unsigned; the entry already
-says "The complement is counted by A115981."):
+**CROSSREFS** (A342528 joins the last Cf. line in numeric order, unsigned; OEIS entry A001523
+already says "The complement is counted by A115981."):
 
 Old:
 
@@ -42,25 +42,17 @@ New:
 Cf. A107429, A156253, A332285, A332294, A332577, A332642, A332669, A342528.
 ```
 
-## What the entry already has, and what this adds
+## The comment and the existing OEIS entry A001523
 
-The first comment, "a(n) counts stacks of integer-length boards of total length n where no board
-overhangs the board underneath", is the same set of objects: a stack is a castle with one block per
-row. The entry also has the weakly unimodal compositions and links Flórez, Ramírez, and Villamizar on
-restricted bargraphs. A comment that only renamed stacks as convex castles would repeat the first
-comment, so this one adds the castle's own statistic: among all castles with n cells, the stacks are
-exactly those with the fewest blocks, as many as their height. A115981 gets the complementary comment
-(`A115981-castle.md`).
+The first comment on OEIS entry A001523, "a(n) counts stacks of integer-length boards of total
+length n where no board overhangs the board underneath", describes the same set of objects: a stack
+is a castle with one block per row. The entry also has the weakly unimodal compositions, and it
+links Flórez, Ramírez, and Villamizar on restricted bargraphs. A comment that only renamed stacks as
+convex castles would repeat the first comment, so this one adds the castle's own statistic: among
+all castles with n cells, the stacks are exactly those with the fewest blocks, as many as their
+height. OEIS entry A115981 gets the complementary comment (`A115981-castle.md`).
 
-The conjecture: `a(n) - a(n-1)` counts the stacks with n cells whose first column is taller than 1,
-since putting a height-1 column in front is a bijection from the stacks with n-1 cells onto the
-stacks with n cells whose first column has height 1. These equal A342528(n-1), the compositions of
-n-1 whose odd-position parts and even-position parts each weakly decrease, for n = 2..1001 against
-both live b-files (2026-11-26); at n = 1 the left side is 0 and A342528(0) = 1. There is no proof,
-and neither entry cites the other (`wiki/pages/prime-convex-castles.md`, *The first difference is
-A342528*).
-
-## Proof
+## Proof of the comment
 
 A castle with n cells is a composition (c(1), ..., c(w)) of n; its blocks are the maximal runs of
 cells in each row, so the number of blocks is c(1) + Sum_{i=2..w} max(0, c(i) - c(i-1)). Row r,
@@ -68,13 +60,32 @@ for 1 <= r <= h = max(c), consists of the columns with c(i) >= r, which is nonem
 least one block, and the castle has at least h blocks. It has exactly h blocks when every row is a
 single run of columns, which holds for every r exactly when (c(i)) is weakly unimodal.
 
+## The conjecture in the formula line
+
+The formula line says `a(n) - a(n-1) = A342528(n-1)` for n >= 2, where a(n) = A001523(n) counts
+the stacks with n cells and A342528(m) counts the compositions of m whose odd-position parts and
+even-position parts each weakly decrease. Half of it is proved; the equality is a numerical match
+with no proof, which is why the line begins "Conjecture:".
+
+- **Proved part:** `a(n) - a(n-1)` counts the stacks with n cells whose first column is taller
+  than 1. Putting a height-1 column in front of a stack with n-1 cells gives a stack with n cells
+  whose first column has height 1, and each such stack arises exactly once, so they number a(n-1).
+- **Unproved part:** that this count equals A342528(n-1). The OEIS b-files of A001523 and A342528
+  agree with it for n = 2..1001 (checked 2026-11-26), and it fails at n = 1 (left side 0,
+  A342528(0) = 1). Neither this draft nor the castles wiki has a proof.
+- **Wiki record:** the castles wiki page `wiki/pages/prime-convex-castles.md`, section "The first
+  difference is A342528", records the same match by computation, without a proof.
+- **OEIS cross-references today:** A342528 is not in the CROSSREFS of OEIS entry A001523, and
+  A001523 is not in the CROSSREFS of OEIS entry A342528. The CROSSREFS edit above adds A342528 to
+  OEIS entry A001523.
+
 ## Verification
 
-Enumeration of all compositions of n <= 20 (2026-11-26, terms from the live b-files): blocks >=
-height for every castle, with equality exactly for the weakly unimodal ones; the castles with
+Enumeration of all compositions of n <= 20 (2026-11-26, terms from the live OEIS b-files): blocks
+>= height for every castle, with equality exactly for the weakly unimodal ones; the castles with
 blocks = height number A001523(n), and those with more blocks than height A115981(n). The
-conjecture holds for n <= 20 below, and for n = 2..1001 against the live A001523 and A342528
-b-files.
+conjecture holds for n <= 20 in the script below, and for n = 2..1001 against the live OEIS
+b-files of A001523 and A342528.
 
 ```python
 def comps(n):
