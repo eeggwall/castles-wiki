@@ -3,7 +3,7 @@
 Status: DRAFT for Chaz to submit. Submit after, or together with, the A001523 comment
 (`A001523-castle.md`), which it refers to.
 Execution notes (field map, signature format, scope): see ../SUBMISSION-NOTES.md.
-Checked against the live entry 2026-10-31 (A115981 revision #23, Feb 16 2025).
+Checked against the live entry 2026-11-26 (A115981 revision #23, Feb 16 2025).
 
 ## Edits (lines to add)
 
@@ -15,7 +15,7 @@ All additions; nothing existing is changed.
 For n >= 1, a(n) is also the number of castle polyominoes with n cells that have more blocks than their height, of any height and without the rule that the number of blocks is even (Project Euler, Problem 502: Counting Castles): the column heights form a composition of n and the blocks are the maximal horizontal runs of cells; every castle has at least as many blocks as its height, with equality exactly for the stacks counted by A001523. - _Chaz Reid_, Mon DD YYYY
 ```
 
-**LINKS** (after Weisstein, the only link):
+**LINKS** (before Weisstein, the only link, in alphabetical order by author):
 
 ```
 Project Euler, <a href="https://projecteuler.net/problem=502">Problem 502: Counting Castles</a>.
@@ -33,5 +33,5 @@ rows.
 ## Proof and verification
 
 See `A001523-castle.md`: blocks >= height for every castle, with equality exactly for the weakly
-unimodal column heights. The enumeration there checks the count against A115981 for n <= 18
-(2026-10-23).
+unimodal column heights. The enumeration there checks the count against A115981 for n <= 20
+(2026-11-26).

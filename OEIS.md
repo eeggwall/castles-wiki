@@ -40,44 +40,18 @@ Convention: `[ ]` open · `[~]` in progress · `[x]` done. Link wiki pages as
   is kept in *Search record* at the end of this file; the wiki's `castle-sequence-catalog`
   lists the sequences and the entries they equal, with no status.
 
-**Next step (2026-11-19).** All 3 slots are in use: A094706 (#62–#69), A271942 (#36–#37) and
-A005408 (#520–#526) are in review. The next free slot takes the top of stage 2, the A001523
-comment. Checked 2026-11-18: every stage-2 target is at the revision its draft was checked
-against.
+**Next step (2026-11-26).** Nothing is in review: Sean A. Irvine approved the A094706 (#73),
+A271942 (#38) and A005408 (#527) edits on Nov 25, and all 3 slots are free. They take stage 2
+in order: the A001523 comment, the A115981 comment (which refers to it, so it goes with or
+after it), and the new sequence `F(w,3)`. Checked 2026-11-26: every stage-2 target is at the
+revision its draft was checked against (A001523 #135, A115981 #23, A283595 #45, A283667 #13);
+the blocks-against-height count matches the A001523 and A115981 b-files for `n <= 20`; the
+`F(w,3)` terms, g.f., recurrence and closed form agree with the live A146559 and A107920
+b-files, and the terms, the odd-block companion and the signed difference have no match.
 
 ### 1. In review (max 3)
 
-- [~] **A094706 → A283595, with two formula corrections and a Python program** (submitted
-  2026-11-18, #62–#69). Paul Barry's convolution sum had `(1+sqrt(2))^n - (1-sqrt(2))^n` where
-  `^k` belongs (as written it is `Pell(n)*(2^(n+1)-1)`, so a(1) = 3), and Reinhard Zumkeller's
-  line read `sum of n-th row in A101164 = A000129(n) - A000079(n)` (row `n` of A101164 sums to
-  `a(n-1)`, and the right side gives a(0) = -1); both now read as corrected, each marked
-  "[Corrected by _Chaz Reid_, Nov 18 2026]", and match the 1001 b-file terms. The formula
-  `a(n) = A283595(n+1, 2) for n >= 1.`, a Python program of R. J. Mathar's
-  `A000129(n+2) - 2^(n+1)` (checked to `n = 1000`), and A283595 appended to the Cf. line,
-  `Cf. A000079, A000129 (Pell numbers), A101164, A255494, A283595.`:
-  `raw/oeis-pe502/xrefs/A094706-A283595.md` (A283595's `Column k=2 gives A094706(n-1).`;
-  checked by `bin/python/a283595_column_gf.py`).
-- [~] **A271942 → A001263, with the A145904 and A273350 connections** (submitted 2026-11-19,
-  #36–#37), the reverse link for the approved A001263 edit (#792). One comment, signed Nov 19
-  2026, after "Connection with A145904 should be explored.": column `k` is row `k-1` of
-  A145904, the Hilbert transform of A001263, by A001263's formula
-  `T(m+k,k) = Sum_{j=1..k} A001263(k,j)*binomial(m+k-j-1,k-1)`, so the rows read backwards are
-  the antidiagonals of A145904; and since a bargraph's semiperimeter is its width plus its up
-  steps, `T(n,k) = A273350(n,n-k)`, so A145904 and A273350 are the same array, as conjectured
-  on both. The formula `T(n,k) = A273350(n,n-k).`; `Columns k=2..5 give A005408(n-3),
-  A005891(n-4), A063490(n-4), A160747(n-6).`; and
-  `Cf. A001263, A082582, A145904, A271943, A273350.`:
-  `raw/oeis-pe502/xrefs/A271942-A001263.md` (checked against the A271942 b-file by
-  `bin/python/tower_t_cores.py` and the draft's script).
-- [~] **A005408 3-cores by corners** (submitted 2026-11-19, #520–#526). One comment, signed
-  Nov 19 2026, `a(n)` = 3-core partitions with `n` corners (Cho et al., Proposition 3.4, p. 14
-  "cc(3, m) = 2m + 1"); the Cho et al. link, after Hongwei Chen; and the t-core family Cf.
-  line, which A005891, A063490 and A160747 already carry with A005408 as `t = 3`. Michel
-  Marcus (Nov 19) pointed out the typo "hte" in the comment, which Chaz Reid fixed (#523),
-  along with a space at the start of the link text (#525); Michel Marcus (#522) changed the
-  Somos link to its web.archive.org copy and the two Stein links to https:
-  `raw/oeis-pe502/xrefs/A005408-tower.md` (checked by `bin/python/tower_t_cores.py`).
+Nothing in review.
 
 ### 2. Ready to submit (drafted and checked, in order)
 
@@ -89,7 +63,7 @@ against.
   refers to): the complementary comment and the PE 502 link (after Weisstein):
   `raw/oeis-pe502/xrefs/A115981-castle.md`.
 - [ ] **New sequence `F(w,3)`**, the even-block castles of width `n` and height 3,
-  `0, 0, 3, 21, 89, 307, …` (no match, nor for the odd-block companion, 2026-10-31): the
+  `0, 0, 3, 21, 89, 307, …` (no match, nor for the odd-block companion, 2026-11-26): the
   factored g.f., the order-6 recurrence, `a(n) = (3^n − 2^(n+1) + A146559(n+1) +
   A107920(n))/2`, the width-3 example, a linear-time Python program from the definition,
   `Cf. A001047, A038505, A107920, A146559`. Standalone: the array (stage 3) can follow it:
@@ -114,8 +88,8 @@ against.
   castles (exact height 3, first column 1, neighboring columns differing by at most 1) of
   width `w` number `A094706(w − 2) = P⋆_w − 2^{w−1}` (`P⋆_w` the Pell numbers), proved by
   the g.f. `x³/((1−2x−x²)(1−2x))` (`wiki/pages/pell-castle.md`). The formula
-  `a(n) = A283595(n+1, 2)` and `Cf. A283595` are in the stage-1 edit, which this comment
-  waits for (`wiki/pages/1-smooth-castles.md`).
+  `a(n) = A283595(n+1, 2)` and `Cf. A283595` are live (A094706 #73, Nov 25 2026;
+  `wiki/pages/1-smooth-castles.md`).
 - [ ] **A077868**: two castle readings and the bijection between them. Spaced Fibonacci
   castles (height-2 columns at least 3 apart) of width `w` number `A077868(w − 1)`; tree
   castles of height 2 with area `A` (cells) number `A077868(A − 2)`; the domino-boundary map
@@ -446,8 +420,44 @@ with no match.
 ### Done (live on OEIS)
 
 Checked live 2026-10-31, A005891 and A003410 on 2026-11-06, A226274 and A038505 on
-2026-11-11, and A097862 on 2026-11-18: every edit below is in place, and none of these entries
-has an open edit.
+2026-11-11, A097862 on 2026-11-18, and A094706, A271942 and A005408 on 2026-11-26: every edit
+below is in place, and none of these entries has an open edit.
+
+- [x] **A094706 → A283595, with two formula corrections and a Python program** (submitted
+  2026-11-18, #62–#69, approved: A094706 #73, Nov 25 2026, Sean A. Irvine; Michel Marcus
+  changed the Sergio Falcon link in #70 and reverted it in #71, so the entry is as submitted).
+  Paul Barry's convolution sum had `(1+sqrt(2))^n - (1-sqrt(2))^n` where `^k` belongs (as
+  written it is `Pell(n)*(2^(n+1)-1)`, so a(1) = 3), and Reinhard Zumkeller's line read
+  `sum of n-th row in A101164 = A000129(n) - A000079(n)` (row `n` of A101164 sums to
+  `a(n-1)`, and the right side gives a(0) = -1); both now read as corrected, each marked
+  "[Corrected by _Chaz Reid_, Nov 18 2026]", and match the 1001 b-file terms. The formula
+  `a(n) = A283595(n+1, 2) for n >= 1.`, a Python program of R. J. Mathar's
+  `A000129(n+2) - 2^(n+1)` (checked to `n = 1000`), and A283595 appended to the Cf. line,
+  `Cf. A000079, A000129 (Pell numbers), A101164, A255494, A283595.`:
+  `raw/oeis-pe502/xrefs/A094706-A283595.md` (A283595's `Column k=2 gives A094706(n-1).`;
+  checked by `bin/python/a283595_column_gf.py`).
+- [x] **A271942 → A001263, with the A145904 and A273350 connections** (submitted 2026-11-19,
+  #36–#37, approved: A271942 #38, Nov 25 2026, Sean A. Irvine, with no editor changes), the
+  reverse link for the approved A001263 edit (#792). One comment, signed Nov 19 2026, after
+  "Connection with A145904 should be explored.": column `k` is row `k-1` of A145904, the
+  Hilbert transform of A001263, by A001263's formula
+  `T(m+k,k) = Sum_{j=1..k} A001263(k,j)*binomial(m+k-j-1,k-1)`, so the rows read backwards are
+  the antidiagonals of A145904; and since a bargraph's semiperimeter is its width plus its up
+  steps, `T(n,k) = A273350(n,n-k)`, so A145904 and A273350 are the same array, as conjectured
+  on both. The formula `T(n,k) = A273350(n,n-k).`; `Columns k=2..5 give A005408(n-3),
+  A005891(n-4), A063490(n-4), A160747(n-6).`; and
+  `Cf. A001263, A082582, A145904, A271943, A273350.`:
+  `raw/oeis-pe502/xrefs/A271942-A001263.md` (checked against the A271942 b-file by
+  `bin/python/tower_t_cores.py` and the draft's script).
+- [x] **A005408 3-cores by corners** (submitted 2026-11-19, #520–#526, approved: A005408 #527,
+  Nov 25 2026, Sean A. Irvine). One comment, signed Nov 19 2026, `a(n)` = 3-core partitions
+  with `n` corners (Cho et al., Proposition 3.4, p. 14 "cc(3, m) = 2m + 1"); the Cho et al.
+  link, after Hongwei Chen; and the t-core family Cf. line, which A005891, A063490 and A160747
+  already carry with A005408 as `t = 3`. In review, Michel Marcus (Nov 19) pointed out the
+  typo "hte" in the comment, which Chaz Reid fixed (#523), along with a space at the start of
+  the link text (#525); Michel Marcus (#522) changed the Somos link to its web.archive.org
+  copy and the two Stein links to https: `raw/oeis-pe502/xrefs/A005408-tower.md` (checked by
+  `bin/python/tower_t_cores.py`).
 
 - [x] **A097862 castles, columns 1 and 2, Dyck paths by height, trinomial form and the link
   back to A283595** (submitted 2026-11-11, #43–#46, approved: A097862 #47, Nov 17 2026, Sean
@@ -722,7 +732,7 @@ The OEIS status of each castle sequence on `wiki/pages/castle-sequence-catalog.m
 | Von Neumann castles and Ackermann castles | the columns of the skyline whose first `2^n − 1` columns are `vN(n)`, `s_2(i) + (i mod 2)` | `2, 1, 3, 1, 3, 2, 4, 1, 3, 2, 4, 2, 4, 3, 5` from `i = 1` | **novel-candidate** (no match, 2026-10-28, nor with a leading `0` for `i = 0`); `= A000120(i) + A000035(i)`, its even and odd terms are `A000120(j)` and `A000120(j) + 2`, [[von-neumann-castles](pages/von-neumann-castles.md)] |
 | Von Neumann castles and Ackermann castles | the `m` with an even-block Ackermann castle `ack(m)` (A116549(`m`) even) | `1, 3, 4, 6, 9, 11, 12, 14, 17, 19, 20, 22, 25, 27, 28, 30` | **novel-candidate** (no match, 2026-10-28); the complement of [A372325](https://oeis.org/A372325), the odd-block ones (*Equal to an entry …* below), [[von-neumann-castles](pages/von-neumann-castles.md)] |
 | Von Neumann castles and Ackermann castles | the areas of `ack(m)` | `1, 2, 3, 6, 4, 7, 8, 11, 9, 12, 13, 16, 14, 17, 18, 21` from `m = 0` | **novel-candidate** (no match, 2026-10-28, nor without the first term); `area(m) = width(ack(m)) + Σ area(k)` over the binary 1s `k` of `m` (checked for `m < 2^16`); terms in `bin/python/von_neumann_castles-run.log` item [6], not on the page or in the catalog |
-| Other rows | `A^e(w, 3)`, the even-block castles of height 3, `0, 0, 3, 21, 89, 307, 977, 3031, …` ([[new-sequence-fw3](pages/new-sequence-fw3.md)]): **novel-candidate** (no match, 2026-10-16). | - | (status in the text) |
+| Other rows | `A^e(w, 3)`, the even-block castles of height 3, `0, 0, 3, 21, 89, 307, 977, 3031, …` ([[new-sequence-fw3](pages/new-sequence-fw3.md)]): **novel-candidate** (no match, 2026-11-26). | - | (status in the text) |
 | Other rows | The rows `A^e(w, 4) = 1, 7, 31, 117, 439, 1729, 7063, 29201, …`, `A^e(w, 5) = 0, 0, 10, 122, 906, 5478, 30274, …` and `A^e(w, 6) = 1, 11, 76, 448, 2630, 16126, 101654, …` of the array `A^e(w, h)`: **novel-candidate** (no match, 2026-10-16). | - | (status in the text) |
 | Other rows | The odd-block rows `A^o(w, 3) = 1, 5, 16, 44, 122, 358, 1082, 3274, …` and `A^o(w, 4) = 0, 0, 6, 58, 342, 1638, 7134, …`: **novel-candidate** (no match, 2026-10-16). | - | (status in the text) |
 | Other rows | Columns of width 3 ([[sum-of-three-cubes-castles](pages/sum-of-three-cubes-castles.md)]): `A^e(3, 2m) = 10m² − 5m + 1 = 5m(2m − 1) + 1`, `6, 31, 76, 141, 226, 331, 456, 601, 766, 951, …`: **novel-candidate** (no match by terms, 2026-10-16; it is `A080860(−m)`). `A^o(3, 2n+1) = 10n² + 5n + 1`, `1, 16, 51, 106, 181, 276, …`: **interlink** → [A080860](https://oeis.org/A080860) (`= A080860(n)`). `A^e(3, 2m+1) = C(2m+1, 2) = m(2m+1)`: **known**, the second hexagonal numbers [A014105](https://oeis.org/A014105). `A^o(3, 2m) = C(2m, 2) = m(2m − 1)`: **known**, the hexagonal numbers [A000384](https://oeis.org/A000384). The interleaved columns `A^e(3, h)` (`6, 3, 31, 10, 76, 21, …` from `h = 2`), `A^o(3, h)` (`1, 1, 16, 6, 51, 15, …` from `h = 1`) and `A^e(4, h)` (`10, 21, 117, 122, 448, 367, 1131, 820, …` from `h = 2`): **novel-candidate** (no match, 2026-10-16). `A^e(4, h)` is `(4h−3)(4h²−3h+2)/6` at even `h` and `(h−1)(8h²−4h+3)/6` at odd `h` (checked `h < 30`). | - | (status in the text) |

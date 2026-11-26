@@ -1,6 +1,6 @@
 # New-sequence draft — `F(w,3)`, even-block castles of height 3
 
-Status: DRAFT for Chaz to submit. Searched 2026-10-31: no OEIS match for the terms, for the
+Status: DRAFT for Chaz to submit. Searched 2026-11-26: no OEIS match for the terms, for the
 odd-block companion `1, 5, 16, 44, 122, 358, 1082, 3274`, or for the signed difference
 `1, 5, 13, 23, 33, 51, 105, 243` (even minus odd, negated).
 Execution notes (field map, signature format, scope): see SUBMISSION-NOTES.md.
@@ -111,10 +111,10 @@ with the signed tower counts `P(k,n) = Sum over (c_1..c_n) in {0..k}^n of
 `(1 +- sqrt(-7))/2`. The two together give the third FORMULA line. The characteristic polynomial of the sequence is
 `(x-3)(x-2)(x^2-x+2)(x^2-2x+2)`, of degree 6 because `P(2,·)` and `2^n` share the root 2.
 
-## Verification (2026-10-23)
+## Verification (2026-11-26)
 
 Python 3.11, integer arithmetic: the 50 terms equal the g.f. expansion, the recurrence, the
-closed form with A146559 and A107920 (live data and offsets checked 2026-10-23), and the program;
+closed form with A146559 and A107920 (live b-files and offsets checked 2026-11-26), and the program;
 enumeration of all words `c` for `n <= 12` gives the first 12 terms and `1 + r + s` blocks for
 every castle; `P(1,n)` and `P(2,n)` by their definitions equal `A146559(n+1)` and
 `2^n - A107920(n)` for `n <= 11`.

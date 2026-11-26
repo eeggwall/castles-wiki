@@ -2,7 +2,7 @@
 
 Status: DRAFT for Chaz to submit.
 Execution notes (field map, signature format, scope): see ../SUBMISSION-NOTES.md.
-Checked against the live entry 2026-10-31 (A001523 revision #135, May 30 2026).
+Checked against the live entry 2026-11-26 (A001523 revision #135, May 30 2026).
 
 ## Edits (lines to add)
 
@@ -43,18 +43,24 @@ single run of columns, which holds for every r exactly when (c(i)) is weakly uni
 
 ## Verification
 
-Enumeration of all compositions of n <= 18 (2026-10-23): blocks >= height for every castle, with
-equality exactly for the weakly unimodal ones; the castles with blocks = height number A001523(n),
-and those with more blocks than height A115981(n).
+Enumeration of all compositions of n <= 20 (2026-11-26, terms from the live b-files): blocks >=
+height for every castle, with equality exactly for the weakly unimodal ones; the castles with
+blocks = height number A001523(n), and those with more blocks than height A115981(n).
 
 ```python
 def comps(n):
     if n == 0: yield (); return
     for f in range(1, n + 1):
         for r in comps(n - f): yield (f,) + r
-A001523 = [1,1,2,4,8,15,27,47,79,130,209,330,512,784,1183,1765,2604,3804,5504]
-for n in range(1, 19):
-    eq = sum(1 for c in comps(n) if c[0] + sum(max(0, c[i] - c[i-1]) for i in range(1, len(c))) == max(c))
-    assert eq == A001523[n]
+A001523 = [1,1,2,4,8,15,27,47,79,130,209,330,512,784,1183,1765,2604,3804,5504,7898,11240]
+A115981 = [0,0,0,0,0,1,5,17,49,126,303,694,1536,3312,7009,14619,30164,61732,125568,254246,513048]
+for n in range(1, 21):
+    eq = gt = 0
+    for c in comps(n):
+        b, h, m = c[0] + sum(max(0, c[i] - c[i-1]) for i in range(1, len(c))), max(c), c.index(max(c))
+        unimodal = all(c[i] >= c[i-1] for i in range(1, m + 1)) and all(c[i] <= c[i-1] for i in range(m + 1, len(c)))
+        assert b >= h and (b == h) == unimodal
+        eq += b == h; gt += b > h
+    assert eq == A001523[n] and gt == A115981[n]
 print("ok")
 ```
