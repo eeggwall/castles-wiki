@@ -1,6 +1,6 @@
 # Cross-link draft — A001523 (stacks) as the castles with as many blocks as their height
 
-Status: DRAFT for Chaz to submit.
+Status: SUBMITTED 2026-11-26 (A001523 #136–#137), in review; OEIS.md, stage 1.
 Execution notes (field map, signature format, scope): see ../SUBMISSION-NOTES.md.
 Checked against the live OEIS entry A001523 on 2026-11-26 (revision #135, May 30 2026).
 
@@ -11,7 +11,7 @@ All additions; nothing existing is changed.
 **COMMENTS** (append after the last comment):
 
 ```
-For n >= 1, a(n) is also the number of castle polyominoes with n cells whose number of blocks equals their height, of any height and without the rule that the number of blocks is even (Project Euler, Problem 502: Counting Castles): the column heights c(1), ..., c(w) form a composition of n and the blocks are the maximal horizontal runs of cells, so each of the max(c) rows holds at least one block, and exactly one when c(1), ..., c(w) is weakly unimodal, that is, when the castle is a stack as in the first comment. - _Chaz Reid_, Mon DD YYYY
+For n >= 1, a(n) is also the number of castle polyominoes with n cells whose number of blocks equals their height, of any height and without the rule that the number of blocks is even (Project Euler, Problem 502: Counting Castles): the column heights c(1), ..., c(w) form a composition of n and the blocks are the maximal horizontal runs of cells, so each of the max(c) rows holds at least one block, and exactly one when c(1), ..., c(w) is weakly unimodal, that is, when the castle is a stack as in the first comment. - _Chaz Reid_, Nov 26 2026
 ```
 
 **LINKS** (insert in alphabetical order, after Flórez, Ramírez, and Villamizar and before
@@ -24,7 +24,7 @@ Project Euler, <a href="https://projecteuler.net/problem=502">Problem 502: Count
 **FORMULA** (append after Gus Wiseman's line, the last):
 
 ```
-Conjecture: a(n) - a(n-1) = A342528(n-1) for n >= 2. - _Chaz Reid_, Mon DD YYYY
+Conjecture: a(n) - a(n-1) = A342528(n-1) for n >= 2. - _Chaz Reid_, Nov 26 2026
 ```
 
 **CROSSREFS** (A342528 joins the last Cf. line in numeric order, unsigned; OEIS entry A001523

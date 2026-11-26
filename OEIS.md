@@ -40,30 +40,32 @@ Convention: `[ ]` open · `[~]` in progress · `[x]` done. Link wiki pages as
   is kept in *Search record* at the end of this file; the wiki's `castle-sequence-catalog`
   lists the sequences and the entries they equal, with no status.
 
-**Next step (2026-11-26).** Sean A. Irvine approved the A094706 (#73), A271942 (#38) and
-A005408 (#527) edits on Nov 25. A006967 (#118–#121, Nov 26), a submission outside this queue,
-holds one slot, so 2 slots are free for stage 2: the A001523 comment, the A115981 comment
-(which refers to it, so it goes with or after it), and the new sequence `F(w,3)`. Checked 2026-11-26: every stage-2 target is at the
-revision its draft was checked against (A001523 #135, A115981 #23, A283595 #45, A283667 #13);
-the blocks-against-height count matches the A001523 and A115981 b-files for `n <= 20`; the
-`F(w,3)` terms, g.f., recurrence and closed form agree with the live A146559 and A107920
-b-files, and the terms, the odd-block companion and the signed difference have no match.
+**Next step (2026-11-26).** All 3 slots are in use: the A001523 edit (#136–#137) from this
+queue, and A006967 (#118–#121) and A000104 (#88–#91), two submissions outside it, all submitted
+Nov 26. The next free slot takes the top of stage 2, the A115981 comment and b-file. Checked
+2026-11-26: every stage-2 target is at the revision its draft was checked against (A115981 #23,
+A283595 #45, A283667 #13); the blocks-against-height count matches the A115981 b-file for
+`n <= 20`; the `F(w,3)` terms, g.f., recurrence and closed form agree with the live A146559 and
+A107920 b-files, and the terms, the odd-block companion and the signed difference have no match.
 
 ### 1. In review (max 3)
 
-Nothing from this queue is in review.
+- [~] **A001523 castles with as many blocks as rows** (submitted 2026-11-26, #136–#137). One
+  comment, signed Nov 26 2026, after the comment on Auluck's typo: the castles with `n` cells
+  whose number of blocks equals their height are the stacks, since every row holds at least one
+  block and exactly one when the column heights are weakly unimodal. The PE 502 link, after
+  Flórez, Ramírez, and Villamizar and before Rhoades. The formula
+  `Conjecture: a(n) - a(n-1) = A342528(n-1) for n >= 2.`, signed Nov 26 2026, after Gus
+  Wiseman's line, checked for `n <= 1001` against the A001523 and A342528 b-files. A342528
+  appended to the last Cf. line, unsigned,
+  `Cf. A107429, A156253, A332285, A332294, A332577, A332642, A332669, A342528.`:
+  `raw/oeis-pe502/xrefs/A001523-castle.md` (checked by the draft's script).
 
 ### 2. Ready to submit (drafted and checked, in order)
 
-- [ ] **A001523 castles with as many blocks as rows**: one comment, the castles with `n` cells
-  whose number of blocks equals their height are the stacks, since every row holds at least
-  one block and exactly one when the column heights are weakly unimodal; the PE 502 link
-  (after Flórez, Ramírez, and Villamizar); the formula `Conjecture: a(n) - a(n-1) =
-  A342528(n-1) for n >= 2.`, checked for `n <= 1001` against both b-files, and A342528 in the
-  last Cf. line: `raw/oeis-pe502/xrefs/A001523-castle.md`.
-- [ ] **A115981 castles with more blocks than rows** (after or with A001523, which it
-  refers to): the complementary comment, the PE 502 link (before Weisstein), and a b-file for
-  `n = 0..3306` from the entry's formula `A011782(n) - A001523(n)`, the last line within the
+- [ ] **A115981 castles with more blocks than rows** (it refers to A001523, whose edit is in
+  stage 1): the complementary comment, the PE 502 link (before Weisstein), and a b-file for
+  `n = 0..3306` from the formula on OEIS entry A115981, `A011782(n) - A001523(n)`, the last line within the
   OEIS limit of 1000 characters: `raw/oeis-pe502/xrefs/A115981-castle.md`.
 - [ ] **New sequence `F(w,3)`**, the even-block castles of width `n` and height 3,
   `0, 0, 3, 21, 89, 307, …` (no match, nor for the odd-block companion, 2026-11-26): the

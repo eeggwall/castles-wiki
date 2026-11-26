@@ -40,7 +40,7 @@ unimodal column heights. The enumeration there checks the count against A115981 
 
 ## b-file (`b115981.txt`, n = 0..3306)
 
-The terms are the entry's formula, `a(n) = A011782(n) - A001523(n)`, with A001523 computed from
+The terms come from the formula on OEIS entry A115981, `a(n) = A011782(n) - A001523(n)`, with A001523 computed from
 Michael Somos's g.f. `1 + (Sum_{k>0} -(-1)^k x^(k(k+1)/2))/(Product_{k>0} (1-x^k))^2`. The file
 stops at n = 3306, whose line is exactly 1000 characters: the OEIS b-file guidelines say "The lines
 of a b-file should not generally exceed 1000 characters in length" (https://oeis.org/wiki/B-files,
