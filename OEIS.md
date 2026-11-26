@@ -58,10 +58,13 @@ Nothing from this queue is in review.
 - [ ] **A001523 castles with as many blocks as rows**: one comment, the castles with `n` cells
   whose number of blocks equals their height are the stacks, since every row holds at least
   one block and exactly one when the column heights are weakly unimodal; the PE 502 link
-  (after Flórez, Ramírez, and Villamizar): `raw/oeis-pe502/xrefs/A001523-castle.md`.
+  (after Flórez, Ramírez, and Villamizar); the formula `Conjecture: a(n) - a(n-1) =
+  A342528(n-1) for n >= 2.`, checked for `n <= 1001` against both b-files, and A342528 in the
+  last Cf. line: `raw/oeis-pe502/xrefs/A001523-castle.md`.
 - [ ] **A115981 castles with more blocks than rows** (after or with A001523, which it
-  refers to): the complementary comment and the PE 502 link (after Weisstein):
-  `raw/oeis-pe502/xrefs/A115981-castle.md`.
+  refers to): the complementary comment, the PE 502 link (before Weisstein), and a b-file for
+  `n = 0..3306` from the entry's formula `A011782(n) - A001523(n)`, the last line within the
+  OEIS limit of 1000 characters: `raw/oeis-pe502/xrefs/A115981-castle.md`.
 - [ ] **New sequence `F(w,3)`**, the even-block castles of width `n` and height 3,
   `0, 0, 3, 21, 89, 307, …` (no match, nor for the odd-block companion, 2026-11-26): the
   factored g.f., the order-6 recurrence, `a(n) = (3^n − 2^(n+1) + A146559(n+1) +

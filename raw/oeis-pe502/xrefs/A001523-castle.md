@@ -21,7 +21,26 @@ Rhoades):
 Project Euler, <a href="https://projecteuler.net/problem=502">Problem 502: Counting Castles</a>.
 ```
 
-No CROSSREFS: the entry already says "The complement is counted by A115981."
+**FORMULA** (append after Gus Wiseman's line, the last):
+
+```
+Conjecture: a(n) - a(n-1) = A342528(n-1) for n >= 2. - _Chaz Reid_, Mon DD YYYY
+```
+
+**CROSSREFS** (A342528 joins the last Cf. line in numeric order, unsigned; the entry already
+says "The complement is counted by A115981."):
+
+Old:
+
+```
+Cf. A107429, A156253, A332285, A332294, A332577, A332642, A332669.
+```
+
+New:
+
+```
+Cf. A107429, A156253, A332285, A332294, A332577, A332642, A332669, A342528.
+```
 
 ## What the entry already has, and what this adds
 
@@ -32,6 +51,14 @@ restricted bargraphs. A comment that only renamed stacks as convex castles would
 comment, so this one adds the castle's own statistic: among all castles with n cells, the stacks are
 exactly those with the fewest blocks, as many as their height. A115981 gets the complementary comment
 (`A115981-castle.md`).
+
+The conjecture: `a(n) - a(n-1)` counts the stacks with n cells whose first column is taller than 1,
+since putting a height-1 column in front is a bijection from the stacks with n-1 cells onto the
+stacks with n cells whose first column has height 1. These equal A342528(n-1), the compositions of
+n-1 whose odd-position parts and even-position parts each weakly decrease, for n = 2..1001 against
+both live b-files (2026-11-26); at n = 1 the left side is 0 and A342528(0) = 1. There is no proof,
+and neither entry cites the other (`wiki/pages/prime-convex-castles.md`, *The first difference is
+A342528*).
 
 ## Proof
 
@@ -45,7 +72,9 @@ single run of columns, which holds for every r exactly when (c(i)) is weakly uni
 
 Enumeration of all compositions of n <= 20 (2026-11-26, terms from the live b-files): blocks >=
 height for every castle, with equality exactly for the weakly unimodal ones; the castles with
-blocks = height number A001523(n), and those with more blocks than height A115981(n).
+blocks = height number A001523(n), and those with more blocks than height A115981(n). The
+conjecture holds for n <= 20 below, and for n = 2..1001 against the live A001523 and A342528
+b-files.
 
 ```python
 def comps(n):
@@ -54,6 +83,8 @@ def comps(n):
         for r in comps(n - f): yield (f,) + r
 A001523 = [1,1,2,4,8,15,27,47,79,130,209,330,512,784,1183,1765,2604,3804,5504,7898,11240]
 A115981 = [0,0,0,0,0,1,5,17,49,126,303,694,1536,3312,7009,14619,30164,61732,125568,254246,513048]
+A342528 = [1,1,2,4,7,12,20,32,51,79,121,182,272,399,582,839,1200,1700,2394,3342]
+assert all(A001523[n] - A001523[n-1] == A342528[n-1] for n in range(2, 21))
 for n in range(1, 21):
     eq = gt = 0
     for c in comps(n):
