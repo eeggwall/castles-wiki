@@ -1,7 +1,7 @@
 # Towers of width w by blocks vs. (w+1)-core partitions by corners (Cho-Huh-Nam-Sohn, arXiv:2205.15554,
 # Thm 3.3 and Prop 3.4), the Narayana-numerator formula, A160747, A063490, A005891,
 # A005408, A271942, and the A001263 castle formula for every width from Deutsch-Elizalde's equation.
-# Drafts: raw/oeis-pe502/xrefs/A160747-tower.md, A063490-, A005891-, A005408-, A001263-tower.md.  Needs sympy; A271942 b-file path as argv[1] (optional).
+# Drafts: pe502/edits/A160747.md, A063490.md, A005891.md, A005408.md, A001263.md in charlesreid1/oeis.  Needs sympy; A271942 b-file path as argv[1] (optional).
 import sys
 from itertools import product
 from math import comb

@@ -5,7 +5,7 @@
 # the Hilbert strips against the OEIS; the Hilbert castles by count, closed form, generating function, growth
 # and block parity; the path on four heights against its complement; the m-disparate castles, the dual of the
 # (m - 1)-smooth rule; the tree skylines, the dual of the strips whose columns all have height at least 2;
-# the OEIS tie-ins recorded in OEIS.md.
+# the OEIS tie-ins recorded in pe502/OEIS.md in charlesreid1/oeis.
 # Page: wiki/pages/hilbert-castles.md.  OEIS data below: the data fields, read 2026-10-28.
 import math
 import random
@@ -456,7 +456,7 @@ print('[8] tree skylines: 1/G_tall(-x, q) = (1 + P_h(q)x)/(1 - qx - qP_h(q)x^2),
       'up to x^8, and at q = 1 (1 + (h-1)x)/(1 - x - (h-1)x^2), h = 2..7: True')
 print('[8] T_h(w), w = 0..9:', {h: strip_series(rule(h, lambda a, b: a == 1 or b == 1), 9) for h in (2, 3, 4)})
 
-# [9] OEIS tie-ins (OEIS.md): the disparate strips against A118649 and A052994, the m-disparate castles of
+# [9] OEIS tie-ins (pe502/OEIS.md in charlesreid1/oeis): the disparate strips against A118649 and A052994, the m-disparate castles of
 # height m + 3, and the Hilbert word array against the zig-zag array A220062 by the duality.
 off, data = OEIS['A118649']
 s5 = strip_series(disparate(5, 2), len(data) + 2)

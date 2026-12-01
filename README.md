@@ -37,7 +37,7 @@ written as a thread to follow; each ingested source is an entry point into a nei
 domain. See [`wiki/overview.md`](wiki/overview.md) for the current synthesis,
 [`IDEAS.md`](IDEAS.md) for the seminar program and the open and done research items by
 Division, [`DIVISIONS.md`](DIVISIONS.md) for what each Division covers and how they
-cross, and [`OEIS.md`](OEIS.md) for OEIS submissions and pending housekeeping.
+cross, and `pe502/OEIS.md` in charlesreid1/oeis for the OEIS submissions.
 
 ## Quick start (fresh clone → asking questions)
 
@@ -154,7 +154,6 @@ SCHEMA.md          conventions + how the wiki tools locate this wiki (do not mov
 IDEAS.md           project and seminar ideas: the seminar arcs, then open and done items by Division
 DIVISIONS.md       the Divisions (R E N Z Q S T F X C M B, The OEIS Observatory, The Telephone Company,
                    Facilities): descriptors, conceptual coverage, crossovers
-OEIS.md            OEIS submissions (human action), ingestion queue, housekeeping
 config/            link-style rules (markdown: [[slug](pages/slug.md)]) + castle-sequences.tsv, the sequence data; castle-families.tsv, the castle families and their definitions; castle-sequence-checks.tsv, how the sequences were verified
 bin/               stdlib helper scripts + the pre-commit hook (see Quick start)
 bin/java/, bin/python/  research programs and run logs cited by page footnotes (never pasted into pages)

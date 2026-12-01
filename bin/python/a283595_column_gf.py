@@ -2,7 +2,7 @@
 # Sum_n T(n,k) z^n = z^k/(R_k R_{k+1}), R_{2j} = P_j - z P_{j-1}, R_{2j+1} = P_{j+1} - z^2 P_{j-1},
 # P_k the polynomials of A097862 (P_{-1} = 0, P_0 = 1, P_k = (1-z) P_{k-1} - z^2 P_{k-2}).
 # Also R_k = Prod_{i <= k odd} (1 - (1 + 2cos(i pi/(k+1))) z), and the steps of the proof.
-# Draft: raw/oeis-pe502/xrefs/A283595-column-gf.md.  Needs mpmath; A283595 b-file path as argv[1] (optional).
+# The edit: pe502/OEIS.md, Done, in charlesreid1/oeis.  Needs mpmath; A283595 b-file path as argv[1] (optional).
 import sys
 from mpmath import mp, mpf, cos, sin, pi
 
