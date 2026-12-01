@@ -255,7 +255,7 @@ All sequence data lives in three tab-separated files under `config/`. They are o
 
 | file | one row per | holds |
 |---|---|---|
-| `config/castle-sequences.tsv` | sequence | `id`, `family`, `page`, `counts`, `axis`, `terms`, `formula`, `growth`, `anum`, `anum_index`, `note`, `oeis_name`, `status`, `check`: what the row counts, its first terms, formula and growth, the A-number and offset it equals (or none), the stored OEIS name, `proved` with the page that proves it, and its verification footnote |
+| `config/castle-sequences.tsv` | sequence | `id`, `family`, `page`, `counts`, `axis`, `terms`, `formula`, `growth`, `anum`, `anum_index`, `note`, `oeis_name`, `oeis_search`, `status`, `check`: what the row counts, its first terms, formula and growth, the A-number and offset it equals (or none), the stored OEIS name, the date of the last OEIS search that found no entry, `proved` with the page that proves it, and its verification footnote |
 | `config/castle-families.tsv` | castle family | `id`, `name`, `definition`, `page`, `defined_in`, `note`: the family's name, its formal definition, its own page if it has one, the page and section that state the definition, and a note when it has no page of its own |
 | `config/castle-sequence-checks.tsv` | verification record | `id`, `check`: how the rows that name it were verified |
 

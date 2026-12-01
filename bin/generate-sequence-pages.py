@@ -36,6 +36,9 @@ Row columns (tab-separated; a cell never holds a tab or a newline):
                 an expression in a(…), such as `a(w + 1) − 1`
     note        the rest of the OEIS cell, in markdown
     oeis_name   the entry's OEIS name, stored; --fetch-names fills empty cells
+    oeis_search for a row with no A-number, the last OEIS search for its terms: `no match,
+                YYYY-MM-DD` (or `no match, YYYY-MM-DD and YYYY-MM-DD` for a row searched in
+                parts), `not searched`, or empty when no search is recorded
     status      `proved` when `page` proves the identity, else empty
     check       the id of the verification footnote in config/castle-sequence-checks.tsv, or empty
 
@@ -62,7 +65,8 @@ GENERATED = {INDEX_SLUG, CATALOG_SLUG}
 SCRIPT = "bin/generate-sequence-pages.py"
 
 ROW_COLS = ["id", "family", "page", "counts", "axis", "terms", "formula", "growth", "anum",
-            "anum_index", "note", "oeis_name", "status", "check"]
+            "anum_index", "note", "oeis_name", "oeis_search", "status", "check"]
+SEARCH_RE = re.compile(r"(no match, \d{4}-\d{2}-\d{2}( and \d{4}-\d{2}-\d{2})?|not searched)?")
 FAMILY_COLS = ["id", "name", "definition", "page", "defined_in", "note"]
 CHECK_COLS = ["id", "check"]
 ANUM_RE = re.compile(r"\bA\d{6}\b")
@@ -117,6 +121,10 @@ def load():
             e["name"] = e["name"] or r["oeis_name"]
         elif r["anum_index"] or r["oeis_name"]:
             sys.exit(f"{where}: anum_index and oeis_name need an A-number")
+        if not SEARCH_RE.fullmatch(r["oeis_search"]):
+            sys.exit(f"{where}: oeis_search must be empty, 'not searched' or 'no match, YYYY-MM-DD'")
+        if r["oeis_search"] and r["anum"]:
+            sys.exit(f"{where}: oeis_search is for rows with no A-number")
         if r["status"] not in ("", "proved"):
             sys.exit(f"{where}: status must be empty or 'proved'")
         if r["status"] == "proved" and not r["page"]:
@@ -195,7 +203,8 @@ def relation(r):
 def oeis_cell(r):
     note = r["note"]
     if not r["anum"]:
-        return "-" + (" " + note if note else "")
+        search = f" (OEIS: {r['oeis_search']})" if r["oeis_search"] else ""
+        return "-" + search + (" " + note if note else "")
     out = alink(r["anum"])
     rel = relation(r)
     if rel:
