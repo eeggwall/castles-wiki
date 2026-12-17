@@ -3,9 +3,9 @@ title: The castle graph - bridge to graph theory
 category: Concepts
 summary: The castle graph of a castle has its cells as vertices and an edge between cells that share a side. It is connected, bipartite and planar, with at most 4 neighbors per cell, and its cycle rank is the number of 2×2 squares of cells, whose boundary cycles are an integer basis of the cycle lattice of every castle, in the sink and tide models. It is a tree exactly when no two neighboring columns both have height at least 2; these tree castles number F_{w+2} − 1 at height 2, and the tree skylines of height at most h satisfy T_h(w+2) = T_h(w+1) + (h−1)T_h(w), Jacobsthal at h = 3, so the tree castles of height h grow like σ_1^{h−1} = (1 + √(4h−3))/2 by width. A tree castle with n cells has 1 + n − w blocks, so its even-block and odd-block counts differ by (−1)^h(1 − P_F(w)), of period 6 in the width at every height; up to mirror image, 6,963 of the 33,150 castles with at most 16 cells are tree castles.
 tags: [concept, castle, graph, polyomino, spectral, adjacency, laplacian, tree, bipartite, planar, cycle-rank, fibonacci, jacobsthal, oeis, bridge, pedagogy, cycle-lattice, parity, burnside, padovan]
-sources: [project-euler-502-brute-force, rossin-2000-group-of-a-sandpile, edwards-allen-2021-fibonacci-squared-fence-tiles]
+sources: [project-euler-502-brute-force, rossin-2000-group-of-a-sandpile, cori-rossin-2000-sandpile-group-of-dual-graphs, edwards-allen-2021-fibonacci-squared-fence-tiles]
 created: 2026-09-17
-updated: 2026-11-10
+updated: 2026-12-17
 ---
 
 # The castle graph - bridge to graph theory
@@ -63,7 +63,7 @@ Every column stands on row 1, so a castle has no holes: a lattice point enclosed
 
 The same proof works in the tide model of [[sandpile-group](pages/sandpile-group.md)], where the bottom row is merged into one sink `s` and the edges inside row 1 disappear. The edges within columns form the spanning tree, each column hanging from `s`; the edges outside it are again the `e_{i,j}`; and the cycle of a square on row 1 becomes the triangle through `s`, `(i, 2)` and `(i+1, 2)`, which takes the place of `Q_{i,1}` in the relation for `Z_{i,j}`. So the squares are an integer basis in both models, and [[sandpile-group](pages/sandpile-group.md)] computes the sandpile group from them; [[sandpile-census](pages/sandpile-census.md)] confirms it on every castle with at most 16 cells.[^2]
 
-**The planar dual and matchings.** The graph is planar, so Kasteleyn's method counts its perfect matchings, and [[sandpile-group](pages/sandpile-group.md)] computes the sandpile group from the planar dual, which has a vertex for each `2 × 2` square and one for the outer face. For the castle `(3, 3, 3)` the dual is the `2 × 2` grid of [[rossin-2000-group-of-a-sandpile](pages/rossin-2000-group-of-a-sandpile.md)], each cell joined twice to the sink, and both have the group `Z/24 × Z/8`.
+**The planar dual and matchings.** The graph is planar, so Kasteleyn's method counts its perfect matchings, and [[sandpile-group](pages/sandpile-group.md)] computes the sandpile group from the planar dual, which has a vertex for each `2 × 2` square and one for the outer face. Cori and Rossin prove that a planar graph and its dual have isomorphic sandpile groups, using the fact, which they take from Tutte, that the face boundaries of a plane graph generate its integer cycles; on a castle that fact is the integer basis of squares proved above.[^dual] For the castle `(3, 3, 3)` the dual is the `2 × 2` grid of [[rossin-2000-group-of-a-sandpile](pages/rossin-2000-group-of-a-sandpile.md)], each cell joined twice to the sink, and both have the group `Z/24 × Z/8`.
 
 ## Tree castles
 
@@ -217,7 +217,8 @@ def cycle_rank(c):
 ## Appearances in Sources
 
 - [[project-euler-502-brute-force](pages/project-euler-502-brute-force.md)] - the skyline encoding of a castle, whose cells are the vertices of the castle graph.
-- [[rossin-2000-group-of-a-sandpile](pages/rossin-2000-group-of-a-sandpile.md)] - the sandpile group of a graph and the dual-graph theorem.
+- [[rossin-2000-group-of-a-sandpile](pages/rossin-2000-group-of-a-sandpile.md)] - the sandpile group of a graph, and the `2 × 2` grid that is the dual of the castle `(3, 3, 3)`.
+- [[cori-rossin-2000-sandpile-group-of-dual-graphs](pages/cori-rossin-2000-sandpile-group-of-dual-graphs.md)] - the theorem that a planar graph and its dual have isomorphic sandpile groups, and the integer basis of face boundaries it rests on.
 - [[edwards-allen-2021-fibonacci-squared-fence-tiles](pages/edwards-allen-2021-fibonacci-squared-fence-tiles.md)] - the tree skylines of height at most 3 as tilings by squares and `(1, 1)`-fences, counted by width as the Jacobsthal numbers.
 
 ## Related Concepts
@@ -258,3 +259,4 @@ def cycle_rank(c):
 [^4]: Verified by execution (Python 3.11, 2026-10-16): the counts by area `n ≤ 14` of the tree castles of height 2 (`0, 1, 2, 3, 5, 8, 12, …`), and of the tree skylines of height at most 3, at most 4 and of any height, against the data of https://oeis.org/A077868, https://oeis.org/A000930, https://oeis.org/A006498, https://oeis.org/A000570 and https://oeis.org/A005251 (read 2026-10-16).
 [^5]: The pairing argument is own reasoning, verified by execution (Python 3.11, 2026-10-25): Equation (3) on every tree castle with `h ≤ 5` and `w ≤ 8`; Equation (4) for `h = 2, …, 7` and `w = 1, …, 12` from a column-by-column transfer count, checked against brute force wherever `h^w ≤ 2·10^6`; the table and `S(w, 3)` by brute force over all skylines.
 [^6]: Verified by execution (Python 3.11, 2026-10-25): for every `n ≤ 16`, the compositions of `n`, the palindromic ones, the compositions with no two neighboring parts at least 2 and the palindromic ones among those number `2^{n−1}`, `2^{⌊n/2⌋}`, `A005251(n + 2)` and `A000931(n + 6)`, and both formulas give the mirror-image classes counted directly, which sum to 33,150 and 6,963. https://oeis.org/A016116 (read 2026-10-25) - "Number of symmetric compositions of n"; https://oeis.org/A005251 and https://oeis.org/A000931 (read 2026-10-25): the data; https://oeis.org/A005418 (read 2026-10-25), offset 1 - "Also number of compositions of n up to direction"; https://oeis.org/A005683 (read 2026-10-25), offset 3 - "a(n) = (A005251(n) + A000931(n+4))/2".
+[^dual]: [[cori-rossin-2000-sandpile-group-of-dual-graphs](pages/cori-rossin-2000-sandpile-group-of-dual-graphs.md)] §3 pp.456-457 - "Theorem 2. For a planar graph G and any of its duals G* the groups SP(G) and SP(G*) are isomorphic"; "We will assume the following result which can be found (with a different notation) in [16]. Proposition 3.2. Let G be a planar graph and w a dart-configuration of G such that ∂w = 0; then w is a linear combination of the D*_j", the `D*_j` being the face boundaries; reference [16] is W. T. Tutte, *Graph Theory* (1984).

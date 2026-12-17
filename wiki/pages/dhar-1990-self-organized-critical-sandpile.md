@@ -5,7 +5,7 @@ summary: Dhar's "Abelian model" generalizes the Bak-Tang-Wiesenfeld sandpile to 
 tags: [paper, source, sandpile, abelian-sandpile, self-organized-criticality, bak-tang-wiesenfeld, toppling-matrix, recurrent-configuration, determinant, green-function, entropy, forbidden-subconfiguration, relaxation, laplacian]
 sources: [dhar-1990-self-organized-critical-sandpile]
 created: 2026-09-27
-updated: 2026-11-08
+updated: 2026-12-17
 ---
 
 # Self-organized critical state of sandpile automaton models (Dhar, 1990)
@@ -56,7 +56,7 @@ On the Bethe lattice (details deferred to later work), the probability that an a
 
 ## Relation to Other Wiki Pages
 
-The model Dhar generalizes is Bak, Tang and Wiesenfeld's ([[bak-tang-wiesenfeld-1988-self-organized-criticality](pages/bak-tang-wiesenfeld-1988-self-organized-criticality.md)]). The sandpile pages cite this paper for the abelian property, the uniform stationary state, `det Δ`, `G = Δ⁻¹` and the forbidden-subconfiguration test, of which it proves only that recurrent configurations are allowed. The wiki's toppling at `≥ deg` with heights from 0 is Dhar's rule with heights shifted by one.
+The model Dhar generalizes is Bak, Tang and Wiesenfeld's ([[bak-tang-wiesenfeld-1988-self-organized-criticality](pages/bak-tang-wiesenfeld-1988-self-organized-criticality.md)]). The sandpile pages cite this paper for the abelian property, the uniform stationary state, `det Δ`, `G = Δ⁻¹` and the forbidden-subconfiguration test, of which it proves only that recurrent configurations are allowed. For the sandpile on a graph, castles included, the converse follows from the burning test of [[cori-rossin-2000-sandpile-group-of-dual-graphs](pages/cori-rossin-2000-sandpile-group-of-dual-graphs.md)], whose stabilization runs the deletion steps of Dhar's test ([[sandpile-group](pages/sandpile-group.md)], Part 2).[^burning] The wiki's toppling at `≥ deg` with heights from 0 is Dhar's rule with heights shifted by one.
 
 ## Footnotes
 
@@ -77,3 +77,4 @@ The model Dhar generalizes is Bak, Tang and Wiesenfeld's ([[bak-tang-wiesenfeld-
 [^15]: [[dhar-1990-self-organized-critical-sandpile](pages/dhar-1990-self-organized-critical-sandpile.md)] p.1615 L165-171 [synthesis] - on the Bethe lattice, "the probability that avalanche contains more than n sites varies as n^{-1/2}" and the probability that its duration exceeds `t` "varies as t^{-1}" (exponents read from the page image).
 [^16]: [[dhar-1990-self-organized-critical-sandpile](pages/dhar-1990-self-organized-critical-sandpile.md)] p.1613 L42-53 [synthesis] - for the cluster-size exponent, with probability of `n` topplings `∼ n^{-τ}`, Zhang finds "τ = 2(1 − 1/d)", which "disagrees with the numerical estimate τ ≈ 1.22" at `d = 2` (read from the page image).
 [^17]: Verified by execution (Python 3.11 with NumPy and mpmath, 2026-10-16): eq. 16 as the single integral `(2π)⁻¹∫ ln((a + √(a² − 4))/2) dθ`, `a = 4 − 2cos θ`, is `1.16624361612327512055…`, equal to 4 × Catalan's constant / π to 25 digits; `slogdet` of `L̃` for the `ℓ × ℓ` castle with corner sink, divided by `ℓ²`, and for the `ℓ × (ℓ + 1)` castle in the tide model, divided by `ℓ²`, gives the entropy values; the mean of `Δ⁻¹𝟙` and the double sum agree to `3 × 10⁻¹⁴` for `ℓ = 2..20`. The form of the double sum matches the prefactor `L²(L + 1)²` and the arguments `2(L + 1)` visible in the OCR of eq. 21 (L261).
+[^burning]: [[cori-rossin-2000-sandpile-group-of-dual-graphs](pages/cori-rossin-2000-sandpile-group-of-dual-graphs.md)] §2 p.453 - "Corollary 2.6 (Burning Algorithm). The configuration u is recurrent if and only if u + β →* u. Moreover, in this sequence of topplings each vertex topples exactly once", with `β_j = e_{j,n}` grains on each vertex `x_j`. The match with Dhar's deletion steps is the wiki's reading, checked on all 558 castles with at most 10 cells in both models by `bin/python/cori_rossin_sandpile.py` item [3] (Python 3.11, 2026-12-17), run log `bin/python/cori_rossin_sandpile-run.log`.

@@ -1,0 +1,17 @@
+# python3 bin/python/cori_rossin_sandpile.py  (2026-12-17, Python 3.11 with SymPy 1.14)
+[1] 5-wheel: invariant factors [11, 11]  recurrent 121  by number of empty vertices {0: 31, 1: 75, 2: 15}  burning test selects the recurrent set: True
+[2] K_n has invariant factors n repeated n - 2 times, n = 3..8: True
+[2] K_2: recurrent 1 = (n+1)^(n-1) = 1: True  recurrent exactly when (n - u_1, ..., n - u_n) is a parking function: True
+[2] K_3: recurrent 3 = (n+1)^(n-1) = 3: True  recurrent exactly when (n - u_1, ..., n - u_n) is a parking function: True
+[2] K_4: recurrent 16 = (n+1)^(n-1) = 16: True  recurrent exactly when (n - u_1, ..., n - u_n) is a parking function: True
+[2] K_5: recurrent 125 = (n+1)^(n-1) = 125: True  recurrent exactly when (n - u_1, ..., n - u_n) is a parking function: True
+[2] K_6: recurrent 1296 = (n+1)^(n-1) = 1296: True  recurrent exactly when (n - u_1, ..., n - u_n) is a parking function: True
+[3] sink model, 558 castles to 10 cells (mirror images removed), 271971 stable configurations: burning test = recurrent on 558, every cell topples once on 558, Dhar-allowed = recurrent on 558, |recurrent| = det on 558
+[3] tide model, 558 castles to 10 cells (mirror images removed), 22181 stable configurations: burning test = recurrent on 558, every cell topples once on 558, Dhar-allowed = recurrent on 558, |recurrent| = det on 558
+[4] sink model, 558 castles to 10 cells: stab(2d - stab(2d)) is recurrent and equals stab(2m - stab(2m)) on 558; adding eps fixes every recurrent configuration (Lemma 2.4) on 558
+[4] tide model, 558 castles to 10 cells: stab(2d - stab(2d)) is recurrent and equals stab(2m - stab(2m)) on 558; adding eps fixes every recurrent configuration (Lemma 2.4) on 558
+[5] sink model, 2142 castles to 12 cells: every dual loop at the outer face on 2142, dual reduced Laplacian = block matrix on 2142, dual group = cell group on 2142
+[5] tide model, 2142 castles to 12 cells: every dual loop at the outer face on 2142, dual reduced Laplacian = block matrix on 2142, dual group = cell group on 2142
+[5] sink model: castle edges on no 2x2 block 14690, dual loops 14690, equal: True
+[6] sink model, castles to 12 cells: smallest orders [1, 4, 15, 16]  order 2 occurs: False
+[6] tide model, castles to 12 cells: smallest orders [1, 3, 8, 9]  order 2 occurs: False

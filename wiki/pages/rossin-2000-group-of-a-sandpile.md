@@ -5,7 +5,7 @@ summary: Summary (by D. Gouyou-Beauchamps) of Dominique Rossin's 16 October 2000
 tags: [source, sandpile, abelian-sandpile, critical-group, chip-firing, identity-element, tutte-polynomial, groebner-basis, toppling-ideal, planar-dual, dhar, bak-tang-wiesenfeld, seminar-summary, inria]
 sources: [rossin-2000-group-of-a-sandpile]
 created: 2026-09-27
-updated: 2026-10-16
+updated: 2026-12-17
 ---
 
 # On the Group of a Sandpile (Rossin, Algorithms Seminar 2000)
@@ -33,7 +33,7 @@ The main body is algebraic. A configuration `u` becomes the monomial `x^u = x_1^
 
 - **The sink does not matter for the group.** The group structure is independent of the sink vertex; the wiki's sink model fixes the bottom-left cell as the sink ([[sandpile-group](pages/sandpile-group.md)]). The identity element itself does depend on the sink ([[sandpile-identity](pages/sandpile-identity.md)]).[^2]
 - **The identity recipe.** `Id = δ ⊕ (δ ⊕ δ)‾` is the recipe of [[sandpile-identity](pages/sandpile-identity.md)], written there `stab(2m − stab(2m))` with `m = δ` the fullest stable configuration.[^2]
-- **The 2 × 2 grid is the dual of the castle `(3, 3, 3)` (the wiki's reading).** The castle graph of the `3 × 3` square has four bounded faces, one inside each of its four `2 × 2` blocks of cells. Its planar dual has one vertex per block, joined where two blocks share an edge of the castle graph, and one vertex for the outer face, which each corner block meets along two edges. So the dual is the talk's `2 × 2` grid with every cell joined twice to the sink. Its group, `Z/24 × Z/8`, equals the sink group of `(3, 3, 3)` computed from the cells on [[sandpile-group](pages/sandpile-group.md)] (`Z/8 × Z/24`, 192 recurrent configurations).[^7][^9] The summary lists Cori and Rossin's paper "On the sandpile group of dual graphs" in its references by title only.[^8]
+- **The 2 × 2 grid is the dual of the castle `(3, 3, 3)` (the wiki's reading).** The castle graph of the `3 × 3` square has four bounded faces, one inside each of its four `2 × 2` blocks of cells. Its planar dual has one vertex per block, joined where two blocks share an edge of the castle graph, and one vertex for the outer face, which each corner block meets along two edges. So the dual is the talk's `2 × 2` grid with every cell joined twice to the sink. Its group, `Z/24 × Z/8`, equals the sink group of `(3, 3, 3)` computed from the cells on [[sandpile-group](pages/sandpile-group.md)] (`Z/8 × Z/24`, 192 recurrent configurations).[^7][^9] The summary's reference [5] is Cori and Rossin's paper [[cori-rossin-2000-sandpile-group-of-dual-graphs](pages/cori-rossin-2000-sandpile-group-of-dual-graphs.md)], whose Theorem 2 proves that a planar graph and its dual have isomorphic sandpile groups.[^8]
 - **Tutte and Gröbner.** `T_G(1, y)` and the grain counts of the recurrent configurations agree up to a factor on the first example, and the reduced monomials with `Φ` give a second algorithm for the identity.[^3][^4][^9]
 
 ## Entities & Concepts
@@ -48,7 +48,7 @@ The main body is algebraic. A configuration `u` becomes the monomial `x^u = x_1^
 
 ## Relation to Other Wiki Pages
 
-The sandpile pages cite this summary for sink independence, the identity recipe, and the group of the `2 × 2` grid, which it quotes from Dhar, Ruelle, Sen and Verma. It does not treat the wiki's tide model, the block matrices of castles, clocks, or avalanche statistics, and the wiki has no castle computation of the Tutte polynomial at `x = 1` or of the Gröbner-basis algorithm. Three papers in its reference list have source pages: [9], [[dhar-ruelle-sen-verma-1995-algebraic-aspects](pages/dhar-ruelle-sen-verma-1995-algebraic-aspects.md)], which computes the `2 × 2` grid's group as the case `L = 2` of its square grids; [1], the 1987 letter of Bak, Tang and Wiesenfeld, whose full-length companion is [[bak-tang-wiesenfeld-1988-self-organized-criticality](pages/bak-tang-wiesenfeld-1988-self-organized-criticality.md)]; and [10], [[dhar-1990-self-organized-critical-sandpile](pages/dhar-1990-self-organized-critical-sandpile.md)]. The other references are cited on the sandpile pages only through this summary.
+The sandpile pages cite this summary for sink independence, the identity recipe, and the group of the `2 × 2` grid, which it quotes from Dhar, Ruelle, Sen and Verma. It does not treat the wiki's tide model, the block matrices of castles, clocks, or avalanche statistics, and the wiki has no castle computation of the Tutte polynomial at `x = 1` or of the Gröbner-basis algorithm. Three papers in its reference list have source pages: [5], [[cori-rossin-2000-sandpile-group-of-dual-graphs](pages/cori-rossin-2000-sandpile-group-of-dual-graphs.md)], which proves the duality behind the `2 × 2` grid; [9], [[dhar-ruelle-sen-verma-1995-algebraic-aspects](pages/dhar-ruelle-sen-verma-1995-algebraic-aspects.md)], which computes the `2 × 2` grid's group as the case `L = 2` of its square grids; and [10], [[dhar-1990-self-organized-critical-sandpile](pages/dhar-1990-self-organized-critical-sandpile.md)]. The summary's reference [1], the 1987 letter of Bak, Tang and Wiesenfeld, has a full-length companion, [[bak-tang-wiesenfeld-1988-self-organized-criticality](pages/bak-tang-wiesenfeld-1988-self-organized-criticality.md)]. The other references are cited on the sandpile pages only through this summary.
 
 ## Footnotes
 

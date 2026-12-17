@@ -3,9 +3,9 @@ title: The sandpile identity of a castle - the pile that acts like zero, in the 
 category: Concepts
 summary: The identity element of a castle's sandpile group, in the sink model (one sink cell, here the bottom-left cell) and the tide model (the whole bottom row as the sink) of sandpile-group, computed by Rossin's recipe stab(2m − stab(2m)) with m the fullest stable pile; on a tree castle it is the fullest stable pile itself. In the sink model the identity depends on the sink cell (on the rectangle (2, 2, 2), sink at a corner or in the middle of the bottom row gives different identities). In the tide model every rectangle at least 2 wide has identity 1 on each top-row cell and 2 below (computed for 2 ≤ w, h ≤ 12), and the identity depends only on the castle's runs of raised columns. The sink avalanche profile, the topplings caused by one grain on each cell from the identity over every choice of sink cell, separates all 105 adjacency- and 17 Laplacian-cospectral groups to 16 cells, and up to 13 cells two castles share it exactly when their graphs are isomorphic. The tide avalanche profile depends only on the runs; the 1,056 castles with 12 cells have 209 tide profiles.
 tags: [concept, castle, sandpile, identity-element, recurrent-configuration, avalanche, isospectral, laplacian, tree-castle, sink-model, tide-model, census, verification, pedagogy]
-sources: [project-euler-502-castle-factoring, rossin-2000-group-of-a-sandpile, dhar-ruelle-sen-verma-1995-algebraic-aspects]
+sources: [project-euler-502-castle-factoring, rossin-2000-group-of-a-sandpile, cori-rossin-2000-sandpile-group-of-dual-graphs, dhar-ruelle-sen-verma-1995-algebraic-aspects]
 created: 2026-09-26
-updated: 2026-10-16
+updated: 2026-12-17
 ---
 
 # The sandpile identity of a castle - the pile that acts like zero, in the sink and tide models
@@ -22,7 +22,9 @@ The identity is not the empty configuration: no addition of sand followed by sta
 e  =  stab( 2m − stab(2m) )
 ```
 
-The recipe is the same in both models; only the sink changes. A **tree castle**, a castle with no `2 × 2` block of cells, has a trivial group in both models ([[sandpile-group](pages/sandpile-group.md)], the Proposition in Part 3), so its only recurrent configuration, the fullest stable one, is the identity. The column `(4)` has identity `1, 1, 0` from the bottom up in both models.
+Cori and Rossin build the same element from the degree configuration `deg`, with `deg(v)` grains on every cell outside the sink. The configuration `ε = 2·deg − stab(2·deg)` holds at least `deg(v)` grains on every such cell, which makes `stab(ε)` recurrent, and adding `ε` and stabilizing returns every recurrent configuration (their Lemma 2.4). So `stab(ε)` is the identity `e`.[^cr]
+
+Neither recipe depends on the model; only the sink changes. A **tree castle**, a castle with no `2 × 2` block of cells, has a trivial group in both models ([[sandpile-group](pages/sandpile-group.md)], the Proposition in Part 3), so its only recurrent configuration, the fullest stable one, is the identity. The column `(4)` has identity `1, 1, 0` from the bottom up in both models.
 
 ## The two models
 
@@ -201,6 +203,7 @@ True
 ## Appearances in Sources
 
 - [[rossin-2000-group-of-a-sandpile](pages/rossin-2000-group-of-a-sandpile.md)] - the identity `δ ⊕ (δ ⊕ δ)‾` from the fullest stable configuration `δ`, and the remark that the identity "presents fractal aspects that we are not able yet to explain".
+- [[cori-rossin-2000-sandpile-group-of-dual-graphs](pages/cori-rossin-2000-sandpile-group-of-dual-graphs.md)] - the configuration `ε = 2·deg − stab(2·deg)`, whose addition fixes every recurrent configuration.
 - [[dhar-ruelle-sen-verma-1995-algebraic-aspects](pages/dhar-ruelle-sen-verma-1995-algebraic-aspects.md)] - the identity as the recurrent configuration whose toppling invariants all vanish, and its fractal patterns on open-boundary square grids.
 - [[project-euler-502-castle-factoring](pages/project-euler-502-castle-factoring.md)] - the castle definition behind the castle graph.
 
@@ -213,3 +216,4 @@ True
 [^5]: Verified by execution (Python 3.11, NumPy, networkx, 2026-10-16): all 33,150 castles with at most 16 cells (mirror images removed) grouped by adjacency and by Laplacian spectrum, each group split into graph classes by exact isomorphism tests, every group confirmed by exact characteristic polynomials: 105 adjacency and 17 Laplacian groups with two or more graphs. For each of their 1,128 castles: the sink group, the sink clock spectrum, the total grains of the identity for every sink cell, and the sink avalanche profile, each equal on castles with the same graph; separated counts as tabulated. In every group two castles with different graphs have different widths.
 [^6]: Verified by execution (Python 3.11, networkx, 2026-10-16): the sink avalanche profiles of all castles with at most 13 cells (mirror images removed); castles grouped by profile, and every pair in a group tested for graph isomorphism exactly: no two castles with non-isomorphic graphs share a profile; 321 profiles and 321 graph classes among the 1,056 castles with 12 cells, 625 and 625 among the 2,080 with 13.
 [^7]: Verified by execution (Python 3.11, 2026-10-16): tide avalanche profiles of every castle with 12 and 13 cells (mirror images removed), 209 and 336 distinct; grouping all castles with at most 12 cells by their multiset of runs, each run taken up to mirror image, every group has a single tide profile; `(2, 3)` and `(2, 2, 2)` share `0, 1, 1` (pinned in the Snippet).
+[^cr]: [[cori-rossin-2000-sandpile-group-of-dual-graphs](pages/cori-rossin-2000-sandpile-group-of-dual-graphs.md)] §2 pp.451-453 - "We will use the configuration δ such that δ_i = d_i for all vertices"; "Let ε be the configuration ε = δ + (δ − δ ⊕ δ)"; "Lemma 2.4. A configuration u is recurrent if and only if u + ε →* u"; Remark (iii), "A configuration u is recurrent if and only if there exists a positive configuration u′ such that δ + u′ →* u". Verified by execution (Python 3.11 with SymPy 1.14, 2026-12-17): `bin/python/cori_rossin_sandpile.py` item [4], run log `bin/python/cori_rossin_sandpile-run.log`; on all 558 castles with at most 10 cells, in both models, `stab(2·deg − stab(2·deg))` is recurrent and equals `stab(2m − stab(2m))`.
